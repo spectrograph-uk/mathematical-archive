@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!-- saved from url=(0048)https://spectrograph.uk/modularInstructions.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252"><title>Instructions</title></head><body>
+<pre>
+
+
+This is a basic package of functions to support "A mass 
+formula for non-Desarguesian projective planes and a characteristic
+class for unimodular lattices."
+
+Note that 
+
+divide(23,44) gives the unsimplified (big integer) fraction 23/44 
+
+Also divide ([1], [1,-4]) gives the series 1+4q+16q^2 +....
+
+The variable trunc gives how many terms of power series to use. For example you can set
+
+trunc=20
+
+An example is 
+
+exp([0,1])
+
+outputs the exponential of just q, so it outputs 1+q+1/2 q^2 + ...  with unsimplified coefficients.
+
+
+
+Functions that calculate constant power series are
+
+theta()
+C()
+qprime()
+lambda()
+
+Another example is 
+
+invert(theta())
+
+which calculates the series for the reciprocal of the theta function.
+
+Nothing should be put in the parentheses for these.
+
+
+Here C() is just 1/16 \lambda(1-\lambda) which you could have also typed in like this
+
+divide(polyTimes(lambda(),minus([1],lambda())),16)
+
+The reason for writing minus([1],lambda()) is that the
+first argument is the sequence of coefficients of a series.
+
+qprime() is the series inverse of C() so 
+
+substitute(qprime(),C())
+
+and
+
+substitute(C(), qprime())
+
+both yield the series comprising just  q.
+
+
+
+The slowest function is Witt which calculates the total Chern class of
+a tensor product of vector bundles on P^N  from the separate Chern classes
+and dimensions 
+
+Witt( [1,-16],8,[1,-16],8)
+
+
+You can think of a line bundle of degree -16 direct sum a
+trivial bundle of rank 7.  The total Chern class is 1-16C
+and dimension is 8. Self-tensoring this gives the Witt
+product
+
+ (1-16C)(1+0C)^7  *  (1-16C)(1+0C)^7
+
+
+The pairwise sums of Chern roots are 
+
+-16-16   counted once
+-16      counted 14 times
+0        counted 49 times
+
+giving the answer (1-32C)(1-16C)^{14} 
+
+The computer outputs this as 1-256C+30464C^2 .....
+It is slow because it uses log and exponential series (the big integer
+fractions all end up simplifying to be integers)
+
+There is some hope that one might relate this Witt product to the Witt product
+of the characteristic class of the E8 lattice of dimension 8
+
+We get the characteristic class of E8 by entering
+
+char(E8,8)
+
+The output is 1-16C.
+
+We could have equally well entered 
+
+substitute(divide(E8, pow(theta(),8)),qprime())
+
+which outputs 
+
+1-16q 
+
+plus a term of degree 14 which is an artefact of the power series truncation.
+
+Note that dividing by the eigth power of theta() we are calculating the
+theta series of [E8] - [Z^8]  and then substitute qprime() for q
+to get the chracteristic polynomial.
+
+
+Note that while the constant E8 is just stored to degree 50, you can generate
+the whole thing (up to chosen degree trunc) from its characteristic polynomial
+
+unimod([1,-16],8)
+
+which is the same thing as
+
+polyTimes(pow(theta(),8), substitute([1,-16],C()))
+
+The reason we call it polyTimes is to distinguish from matrix multiplication which is called just 'times'.
+
+Essentially the same function is 
+
+extend([1,0],8)
+
+which finds the theta series of the unique 8-dimensional
+lattice starting 1 + 0q  ....  by first calculating the
+characteristic polynomial.
+
+
+Since one factor is E-type we know from Kitaoka that all shortest 
+elements of E\otimes F for any lattice F are individual pairwise tensor
+products of lattice elements, so the theta series of E8\otimes E8 
+must start 1+0q+0q^2+0q^3 +240**2 q^4 +... and its characteristic
+polynomial up through degree four would be
+
+char([1,0,0,0,240**2],64) = 1-128C+5248C^2-7577C^3+357760C^4+...
+
+One might think that the characteristic polynomial of E8\otimes E8
+would come from a Witt product of the theta series of the differences
+
+([E8] - [Z^8]) * ([E8] - [Z^8])  = [E8\otimes E8] - 16[E8] + [Z^64]
+
+If true for the Witt product about vector bundles this would
+tell us
+
+Witt([1,-16],8,[1,-16],8) = divide( char ([1,0,0,0,240**2), pow([1,-16],16))
+
+However, pasting each side of the equation in gives different answers, 
+and one sees that the right side up through degree 3 is the -16 power
+of 1-16C  while the left side involves the Chern root calculation we
+did at the top of the page, they are clearly not related so directly.
+
+</pre>
+</body></html>
